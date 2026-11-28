@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel do Fernando</title>
+<meta name="description" content="E-mails e WhatsApp que pedem a sua atenção, com as respostas já escritas pelo Claude.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Painel">
+<meta name="theme-color" content="#6E1B2E">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Paleta do Dashboard Olimpo (Painel Único / Gestão): bordô, terracota, âmbar. */
+:root{ --bordo:#6E1B2E; --terracota:#B5562E; --marrom:#5D4037; --laranja:#C8762E; --ambar:#F4E5C5; --bege:#DBC6A6; --rosa:#D96A80; }
+html[data-tema="escuro"]{ --fundo:#170A0E; --fundo2:#1E0D12; --cartao:#241016; --cartao2:#2C141A; --borda:#3A1C24;
+  --txt:#F3E6DF; --txt2:#B99A96; --txt3:#9C7B78; --alta:#E77A93; --media:#E8A45E; --baixa:#C09A82; --acento:#E8A45E; }
+html[data-tema="claro"]{ --fundo:#F6EFE3; --fundo2:#FBF6EE; --cartao:#FFFFFF; --cartao2:#FDF8F1; --borda:#E4D5C2;
+  --txt:#2A1418; --txt2:#6B4F4B; --txt3:#76635F; --alta:#6E1B2E; --media:#B5562E; --baixa:#5D4037; --acento:#B5562E; }
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--txt);font-family:Inter,Arial,Helvetica,sans-serif;font-size:15px;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+.faixa{background:linear-gradient(105deg,var(--bordo) 0%,var(--bordo) 46%,var(--terracota) 100%);color:#fff;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5}
+.faixa .linha{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.marca{flex:1;min-width:0}
+.marca b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:19px;letter-spacing:-.3px}
+.marca span{font-size:12px;opacity:.8}
+.icone-bt{background:rgba(255,255,255,.14);border:0;border-radius:10px;width:40px;height:40px;display:grid;place-items:center;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:14px 16px}
+.aba{display:none}.aba.ativa{display:block}
+h2{font-family:"Inter Tight",Inter,sans-serif;font-size:17px;margin:18px 2px 10px;letter-spacing:-.2px}
+.resumo{background:var(--cartao);border:1px solid var(--borda);border-left:4px solid var(--acento);border-radius:14px;padding:14px 15px;line-height:1.5}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.num{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:12px 10px;text-align:center}
+.num b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:26px;color:var(--acento)}
+.num span{font-size:12px;color:var(--txt2)}
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.cartao.feito{opacity:.45}
+.topo{display:flex;align-items:flex-start;gap:8px}
+.topo .quem{flex:1;min-width:0;font-weight:700;line-height:1.3}
+.topo .quem small{display:block;font-weight:500;color:var(--txt2);font-size:12.5px;margin-top:2px}
+.selo{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.selo.alta{color:var(--alta)}.selo.media{color:var(--media)}.selo.baixa{color:var(--baixa)}
+.trecho{margin:9px 0 0;color:var(--txt2);font-size:14px;line-height:1.45;white-space:pre-wrap}
+.porque{margin-top:8px;font-size:13px;color:var(--txt3)}
+details{margin-top:10px}
+summary{font-weight:600;color:var(--acento);font-size:14px;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";}
+details[open] summary::before{content:"▾ "}
+.rascunho{background:var(--cartao2);border:1px solid var(--borda);border-radius:10px;padding:11px 12px;margin-top:8px;white-space:pre-wrap;line-height:1.5;font-size:14.5px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bt{border:1px solid var(--borda);background:var(--cartao2);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;text-decoration:none;color:var(--txt)}
+.bt.forte{background:var(--bordo);border-color:var(--bordo);color:#fff}
+html[data-tema="escuro"] .bt.forte{background:var(--terracota);border-color:var(--terracota)}
+.vazio{color:var(--txt2);text-align:center;padding:26px 10px;border:1px dashed var(--borda);border-radius:14px}
+.agenda .cartao{display:flex;gap:12px}
+.agenda .hora{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;color:var(--acento);min-width:58px}
+textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid var(--borda);background:var(--cartao);color:var(--txt);padding:12px;font:inherit;line-height:1.45}
+.dica{font-size:13px;color:var(--txt2);line-height:1.5}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--fundo2);border-top:1px solid var(--borda);
+  display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.barra button{background:none;border:0;flex:1;padding:6px 2px;border-radius:10px;font-size:11.5px;color:var(--txt2);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.barra button i{font-style:normal;font-size:20px;line-height:1}
+.barra button.ativa{color:var(--acento);font-weight:700}
+.barra .cont{position:absolute;top:0;right:calc(50% - 22px);background:var(--rosa);color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 5px}
+.chave{max-width:420px;margin:60px auto;padding:0 16px;text-align:center}
+.chave input{width:100%;font:inherit;padding:13px;border-radius:12px;border:1px solid var(--borda);background:var(--cartao);color:var(--txt);margin:14px 0;text-align:center;letter-spacing:1px}
+.aviso{background:var(--cartao);border:1px solid var(--rosa);color:var(--txt);border-radius:12px;padding:11px 13px;margin-bottom:12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--txt);color:var(--fundo);
+  padding:9px 16px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.ver{opacity:1}
+.rodape{font-size:12px;color:var(--txt3);text-align:center;margin:22px 0 6px}
+</style>
+</head>
+<body>
+<header class="faixa">
+  <div class="linha">
+    <div class="marca"><b>Painel do Fernando</b><span id="atualizado">carregando…</span></div>
+    <button class="icone-bt" id="btAtualizar" aria-label="Atualizar">⟳</button>
+    <button class="icone-bt" id="btTema" aria-label="Trocar tema">◐</button>
+  </div>
+</header>
+
+<div id="telaChave" class="chave" hidden>
+  <h2>Primeira vez neste aparelho</h2>
+  <p class="dica">Digite a chave do painel. O Claude mostrou a chave no passo 7 do tutorial (se perdeu, peça a ele: «mostre a chave do painel»). Só precisa ser digitada uma vez.</p>
+  <input id="campoChave" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="chave do painel">
+  <button class="bt forte" id="btChave">Abrir o painel</button>
+  <p class="dica" id="erroChave"></p>
+</div>
+
+<main id="app" hidden>
+  <div id="avisos"></div>
+  <section class="aba ativa" id="aba-hoje">
+    <h2>Hoje</h2>
+    <div class="resumo" id="resumo"></div>
+    <div class="numeros">
+      <div class="num"><b id="nWa">0</b><span>WhatsApp</span></div>
+      <div class="num"><b id="nEm">0</b><span>E-mails</span></div>
+      <div class="num"><b id="nAg">0</b><span>Agenda</span></div>
+    </div>
+    <h2>O que precisa de você primeiro</h2>
+    <div id="urgentes"></div>
+    <h2>O que o Claude já fez</h2>
+    <div id="feitosClaude"></div>
+  </section>
+  <section class="aba" id="aba-whatsapp"><h2>WhatsApp que pede resposta</h2><div id="listaWa"></div></section>
+  <section class="aba" id="aba-email"><h2>E-mails que pedem resposta</h2>
+    <p class="dica">Os rascunhos também estão na pasta <b>Rascunhos</b> do seu e-mail, já com a conversa inteira citada. Lá é só revisar e enviar.</p>
+    <div id="listaEm"></div></section>
+  <section class="aba agenda" id="aba-agenda"><h2>Agenda e prazos</h2><div id="listaAg"></div></section>
+  <section class="aba" id="aba-pedir"><h2>Pedir ao Claude</h2>
+    <p class="dica">Escreva o que quer. O pedido vai para o seu próprio e-mail com o assunto <b>[PEDIDO AO CLAUDE]</b>, e o Claude atende na próxima rodada (de hora em hora). A resposta aparece aqui embaixo.</p>
+    <textarea id="campoPedido" placeholder="Ex.: Responda a Daiane dizendo que aprovo 15% para os dois irmãos."></textarea>
+    <div class="acoes"><a class="bt forte" id="btPedir" href="#">Enviar o pedido</a></div>
+    <h2>Pedidos atendidos</h2><div id="listaPedidos"></div>
+  </section>
+  <p class="rodape" id="rodape"></p>
+</main>
+
+<nav class="barra" id="barra" hidden>
+  <button data-aba="hoje" class="ativa"><i>☀︎</i>Hoje</button>
+  <button data-aba="whatsapp"><i>💬</i>WhatsApp<span class="cont" id="cWa" hidden></span></button>
+  <button data-aba="email"><i>✉︎</i>E-mail<span class="cont" id="cEm" hidden></span></button>
+  <button data-aba="agenda"><i>🗓</i>Agenda</button>
+  <button data-aba="pedir"><i>✎</i>Pedir</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const ARQ = 'dados.enc.json'
+// o e-mail do dono vem de dentro dos dados trancados (campo email_dono), para não ficar exposto na página pública
+const $ = s => document.querySelector(s)
+const guardar = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} }
+const pegar = k => { try { return localStorage.getItem(k) } catch (e) { return null } }
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+let DADOS = null
+
+// tema
+const tema = pegar('tema') || 'escuro'
+document.documentElement.dataset.tema = tema
+$('#btTema').onclick = () => { const t = document.documentElement.dataset.tema === 'escuro' ? 'claro' : 'escuro'; document.documentElement.dataset.tema = t; guardar('tema', t) }
+
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('ver'); setTimeout(() => e.classList.remove('ver'), 1800) }
+
+// ---------- criptografia: AES-GCM com chave derivada (PBKDF2-SHA256, 200 mil voltas)
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0))
+async function abrir(pacote, chave) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(chave), 'PBKDF2', false, ['deriveKey'])
+  const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(pacote.sal), iterations: pacote.voltas, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
+  const claro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(pacote.iv) }, k, b64(pacote.dados))
+  return JSON.parse(new TextDecoder().decode(claro))
+}
+
+async function carregar(manual) {
+  const chave = pegar('chave')
+  if (!chave) return pedirChave()
+  let pacote = null, offline = false
+  try {
+    const r = await fetch(ARQ + '?t=' + Date.now(), { cache: 'no-store' })
+    if (!r.ok) throw new Error('HTTP ' + r.status)
+    pacote = await r.json(); guardar('ultimo', JSON.stringify(pacote))
+  } catch (e) {
+    const u = pegar('ultimo'); if (u) { pacote = JSON.parse(u); offline = true }
+  }
+  if (!pacote) { mostrarApp(); $('#avisos').innerHTML = '<div class="aviso">Ainda não há dados publicados. O Claude publica na primeira rodada.</div>'; return }
+  try { DADOS = await abrir(pacote, chave) } catch (e) { guardar('chave', ''); return pedirChave('Chave não confere. Digite de novo.') }
+  mostrarApp(); desenhar(offline)
+  if (manual) toast(offline ? 'Sem internet: mostrando a última leitura' : 'Atualizado')
+}
+
+function pedirChave(erro) {
+  $('#telaChave').hidden = false; $('#app').hidden = true; $('#barra').hidden = true
+  $('#erroChave').textContent = erro || ''
+}
+$('#btChave').onclick = () => { const v = $('#campoChave').value.trim(); if (!v) return; guardar('chave', v); $('#telaChave').hidden = true; carregar() }
+function mostrarApp() { $('#telaChave').hidden = true; $('#app').hidden = false; $('#barra').hidden = false }
+
+// ---------- feitos (ficam neste aparelho)
+const feitos = () => { try { return JSON.parse(pegar('feitos') || '{}') } catch (e) { return {} } }
+function marcar(id) { const f = feitos(); if (f[id]) delete f[id]; else f[id] = Date.now(); guardar('feitos', JSON.stringify(f)); desenhar() }
+
+function quando(iso) {
+  if (!iso) return ''
+  const d = new Date(iso); if (isNaN(d)) return esc(iso)
+  const h = new Date(), ontem = new Date(Date.now() - 864e5)
+  const hm = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }).replace(':', 'h')
+  if (d.toDateString() === h.toDateString()) return 'hoje ' + hm
+  if (d.toDateString() === ontem.toDateString()) return 'ontem ' + hm
+  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + hm
+}
+const pesoUrg = u => ({ alta: 0, media: 1, baixa: 2 }[u] ?? 1)
+const nomeUrg = u => ({ alta: 'urgente', media: 'hoje', baixa: 'pode esperar' }[u] || 'hoje')
+
+function linkWa(it) {
+  const t = encodeURIComponent(it.rascunho || '')
+  if (it.telefone) return 'https://wa.me/' + String(it.telefone).replace(/\D/g, '') + '?text=' + t
+  return 'whatsapp://send?text=' + t
+}
+function linkMail(it) {
+  const para = encodeURIComponent(it.responder_para || it.de_email || '')
+  const ass = encodeURIComponent(it.responder_assunto || ('RES: ' + (it.assunto || '')))
+  return 'mailto:' + para + '?subject=' + ass + '&body=' + encodeURIComponent(it.rascunho || '')
+}
+
+function cartaoWa(it) {
+  const f = feitos()[it.id]
+  return `<div class="cartao${f ? ' feito' : ''}">
+    <div class="topo"><div class="quem">${esc(it.conversa)}<small>${esc(it.quem || '')}${it.quem ? ' · ' : ''}${quando(it.quando)}</small></div>
+      <span class="selo ${esc(it.urgencia)}">${nomeUrg(it.urgencia)}</span></div>
+    <p class="trecho">${esc(it.trecho)}</p>
+    ${it.por_que ? `<div class="porque">${esc(it.por_que)}</div>` : ''}
+    ${it.rascunho ? `<details${f ? '' : ' open'}><summary>Resposta sugerida</summary><div class="rascunho">${esc(it.rascunho)}</div>
+      <div class="acoes"><button class="bt forte" data-copiar="${esc(it.id)}">Copiar</button>
+      <a class="bt" href="${linkWa(it)}">Abrir no WhatsApp</a>
+      <button class="bt" data-feito="${esc(it.id)}">${f ? 'Reabrir' : 'Feito'}</button></div></details>`
+      : `<div class="acoes"><button class="bt" data-feito="${esc(it.id)}">${f ? 'Reabrir' : 'Feito'}</button></div>`}
+  </div>`
+}
+function cartaoEm(it) {
+  const f = feitos()[it.id]
+  return `<div class="cartao${f ? ' feito' : ''}">
+    <div class="topo"><div class="quem">${esc(it.assunto)}<small>${esc(it.de)} · ${quando(it.quando)}</small></div>
+      <span class="selo ${esc(it.urgencia)}">${nomeUrg(it.urgencia)}</span></div>
+    <p class="trecho">${esc(it.resumo)}</p>
+    ${it.por_que ? `<div class="porque">${esc(it.por_que)}</div>` : ''}
+    ${it.rascunho ? `<details${f ? '' : ' open'}><summary>Resposta sugerida${it.rascunho_na_pasta ? ' (já em Rascunhos)' : ''}</summary><div class="rascunho">${esc(it.rascunho)}</div>
+      <div class="acoes"><button class="bt forte" data-copiar="${esc(it.id)}">Copiar</button>
+      ${it.rascunho_na_pasta ? '' : `<a class="bt" href="${linkMail(it)}">Abrir no e-mail</a>`}
+      <button class="bt" data-feito="${esc(it.id)}">${f ? 'Reabrir' : 'Feito'}</button></div></details>`
+      : `<div class="acoes"><button class="bt" data-feito="${esc(it.id)}">${f ? 'Reabrir' : 'Feito'}</button></div>`}
+  </div>`
+}
+
+function desenhar(offline) {
+  if (!DADOS) return
+  const f = feitos()
+  const wa = (DADOS.whatsapp || []).slice().sort((a, b) => pesoUrg(a.urgencia) - pesoUrg(b.urgencia))
+  const em = (DADOS.email || []).slice().sort((a, b) => pesoUrg(a.urgencia) - pesoUrg(b.urgencia))
+  const ag = DADOS.agenda || []
+  const abertosWa = wa.filter(x => !f[x.id]), abertosEm = em.filter(x => !f[x.id])
+  $('#nWa').textContent = abertosWa.length; $('#nEm').textContent = abertosEm.length; $('#nAg').textContent = ag.length
+  for (const [id, n] of [['#cWa', abertosWa.length], ['#cEm', abertosEm.length]]) { $(id).hidden = !n; $(id).textContent = n }
+  $('#resumo').innerHTML = esc(DADOS.resumo || 'Sem resumo nesta rodada.').replace(/\n/g, '<br>')
+  const urg = [...abertosWa.filter(x => x.urgencia === 'alta').map(cartaoWa), ...abertosEm.filter(x => x.urgencia === 'alta').map(cartaoEm)]
+  $('#urgentes').innerHTML = urg.join('') || '<div class="vazio">Nada urgente agora. ✓</div>'
+  $('#feitosClaude').innerHTML = (DADOS.feitos_claude || []).map(x => `<div class="cartao"><div class="topo"><div class="quem">${esc(x.texto)}<small>${quando(x.quando)}</small></div></div></div>`).join('') || '<div class="vazio">Nada nesta rodada.</div>'
+  $('#listaWa').innerHTML = wa.map(cartaoWa).join('') || '<div class="vazio">Nenhuma conversa esperando você. ✓</div>'
+  $('#listaEm').innerHTML = em.map(cartaoEm).join('') || '<div class="vazio">Nenhum e-mail esperando você. ✓</div>'
+  $('#listaAg').innerHTML = ag.map(x => `<div class="cartao"><div class="hora">${esc(x.hora || quando(x.quando))}</div><div><b>${esc(x.titulo)}</b><div class="trecho">${esc([x.onde, x.obs].filter(Boolean).join(' · '))}</div></div></div>`).join('') || '<div class="vazio">Nada marcado que o Claude tenha encontrado.</div>'
+  $('#listaPedidos').innerHTML = (DADOS.pedidos || []).map(x => `<div class="cartao"><div class="topo"><div class="quem">${esc(x.pedido)}<small>${quando(x.quando)}</small></div></div><p class="trecho">${esc(x.resposta)}</p></div>`).join('') || '<div class="vazio">Nenhum pedido ainda.</div>'
+  const g = new Date(DADOS.gerado_em), min = Math.round((Date.now() - g) / 6e4)
+  $('#atualizado').textContent = (offline ? 'sem internet · ' : '') + 'atualizado ' + (min < 1 ? 'agora' : min < 60 ? 'há ' + min + ' min' : quando(DADOS.gerado_em))
+  const avisos = (DADOS.avisos || []).map(a => typeof a === 'string' ? a : (a && a.texto) || '').filter(Boolean)
+  if (min > 180 && !offline) avisos.unshift('A última rodada do Claude foi há mais de 3 horas. Confira se o computador está ligado.')
+  $('#avisos').innerHTML = avisos.map(a => '<div class="aviso">' + esc(a) + '</div>').join('')
+  $('#rodape').textContent = 'Os botões “Feito” ficam guardados só neste aparelho. Nada é enviado sem você.'
+}
+
+document.addEventListener('click', async e => {
+  const c = e.target.closest('[data-copiar]'), fe = e.target.closest('[data-feito]'), ab = e.target.closest('[data-aba]')
+  if (c) {
+    const id = c.dataset.copiar, it = [...(DADOS.whatsapp || []), ...(DADOS.email || [])].find(x => x.id === id)
+    try { await navigator.clipboard.writeText(it.rascunho); toast('Copiado') } catch (err) { toast('Não consegui copiar: segure o texto e copie') }
+  }
+  if (fe) marcar(fe.dataset.feito)
+  if (ab) {
+    document.querySelectorAll('.barra button').forEach(b => b.classList.toggle('ativa', b === ab))
+    document.querySelectorAll('.aba').forEach(s => s.classList.toggle('ativa', s.id === 'aba-' + ab.dataset.aba))
+    window.scrollTo(0, 0)
+  }
+})
+$('#btPedir').onclick = e => {
+  const t = $('#campoPedido').value.trim()
+  if (!t) { e.preventDefault(); toast('Escreva o pedido primeiro'); return }
+  if (!DADOS || !DADOS.email_dono) { e.preventDefault(); toast('Painel ainda sem e-mail do dono: peça ao Claude'); return }
+  $('#btPedir').href = 'mailto:' + DADOS.email_dono + '?subject=' + encodeURIComponent('[PEDIDO AO CLAUDE] ' + t.slice(0, 60)) + '&body=' + encodeURIComponent(t)
+}
+$('#btAtualizar').onclick = () => carregar(true)
+document.addEventListener('visibilitychange', () => { if (!document.hidden) carregar() })
+
+// primeira vez: ?k=CHAVE no endereço grava a chave e some do endereço
+const k = new URLSearchParams(location.search).get('k')
+if (k) { guardar('chave', k); history.replaceState(null, '', location.pathname) }
+carregar()
+</script>
+</body>
+</html>
