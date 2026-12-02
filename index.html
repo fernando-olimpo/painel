@@ -242,8 +242,18 @@ function cartaoEm(it) {
   </div>`
 }
 
+// 02/12/2026: um campo fora do formato (feitos_claude veio como texto solto) quebrava a página inteira
+// e ela ficava em "carregando…". Toda lista passa por aqui: texto vira item, objeto solto vira lista.
+const lista = (v, chave) => {
+  const arr = Array.isArray(v) ? v : (v == null || v === '') ? [] : [v]
+  return arr.filter(x => x != null && x !== '').map(x => (chave && typeof x !== 'object') ? { [chave]: String(x) } : x)
+}
+
 function desenhar(offline) {
   if (!DADOS) return
+  for (const [k, c] of [['whatsapp'], ['email'], ['agenda', 'titulo'], ['feitos_claude', 'texto'], ['pedidos', 'pedido'], ['avisos']])
+    DADOS[k] = lista(DADOS[k], c)
+  if (typeof DADOS.resumo !== 'string') DADOS.resumo = Array.isArray(DADOS.resumo) ? DADOS.resumo.join('\n') : String(DADOS.resumo || '')
   const f = feitos()
   const wa = (DADOS.whatsapp || []).slice().sort((a, b) => pesoUrg(a.urgencia) - pesoUrg(b.urgencia))
   const em = (DADOS.email || []).slice().sort((a, b) => pesoUrg(a.urgencia) - pesoUrg(b.urgencia))
